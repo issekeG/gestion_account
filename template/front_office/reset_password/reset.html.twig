@@ -1,0 +1,138 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reset your password{% endblock %}
+
+{% block sectionStyle %}
+    {{ parent() }}
+    <style>
+        .reset-password-section {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            background-color: #f6f7fb;
+        }
+
+        .reset-password-card {
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 48px 40px;
+            text-align: center;
+        }
+
+        .reset-password-card .icon-wrapper {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: rgba(13, 110, 253, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reset-password-card .icon-wrapper i {
+            font-size: 28px;
+            color: #0d6efd;
+        }
+
+        .reset-password-card h1 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .reset-password-card p.subtitle {
+            color: #6c757d;
+            font-size: 0.95rem;
+            margin-bottom: 28px;
+        }
+
+        .reset-password-card .form-floating {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .reset-password-card .btn-primary {
+            width: 100%;
+            padding: 12px;
+            font-weight: 500;
+            border-radius: 8px;
+            margin-top: 6px;
+        }
+
+        .reset-password-card .back-link {
+            display: inline-block;
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: #6c757d;
+            text-decoration: none;
+        }
+
+        .reset-password-card .back-link:hover {
+            color: #0d6efd;
+        }
+
+        .password-hint {
+            text-align: left;
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin: -8px 0 20px;
+        }
+    </style>
+{% endblock %}
+
+{% block main %}
+    <section class="reset-password-section">
+        <div class="reset-password-card">
+
+            <div class="icon-wrapper">
+                <i class="bi bi-shield-lock"></i>
+            </div>
+
+            <h1>Set a new password</h1>
+            <p class="subtitle">
+                Choose a strong password you haven't used before
+                on this account.
+            </p>
+
+            {{ form_start(resetForm) }}
+                <div class="form-floating">
+                    {{ form_widget(resetForm.plainPassword.first, {
+                        'attr': {
+                            'class': 'form-control',
+                            'placeholder': 'New password'
+                        }
+                    }) }}
+                    {{ form_label(resetForm.plainPassword.first) }}
+                    {{ form_errors(resetForm.plainPassword.first) }}
+                </div>
+
+                <div class="form-floating">
+                    {{ form_widget(resetForm.plainPassword.second, {
+                        'attr': {
+                            'class': 'form-control',
+                            'placeholder': 'Confirm new password'
+                        }
+                    }) }}
+                    {{ form_label(resetForm.plainPassword.second) }}
+                    {{ form_errors(resetForm.plainPassword.second) }}
+                </div>
+
+                <p class="password-hint">
+                    <i class="bi bi-info-circle me-1"></i>
+                    At least 8 characters, including a number and a letter.
+                </p>
+
+                <button type="submit" class="btn" style="background-color: #0a1931; color : white">
+                    <i class="bi bi-check2-circle me-2"></i>Reset password
+                </button>
+            {{ form_end(resetForm) }}
+        </div>
+    </section>
+{% endblock %}

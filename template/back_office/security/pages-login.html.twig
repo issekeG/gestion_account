@@ -1,0 +1,81 @@
+{% extends 'back_office/security/base.html.twig' %}
+
+{% block main %}
+    <main>
+        <section class="min-vh-100 d-flex align-items-center justify-content-center bg-light">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-4 col-md-6 col-sm-8">
+
+                        <!-- Logo -->
+                        <div class="text-center mb-4">
+                            <a href="{{ path('app_home') }}" class="d-inline-block">
+                                <img src="{{ asset('back_office/assets/img/logo/hondy_co_logo.jpg') }}"
+                                     alt="Logo"
+                                     style="height: 60px; width: 60px; object-fit: cover;">
+                            </a>
+                        </div>
+
+                        <!-- Carte formulaire -->
+                        <div class="card border-0 shadow-sm">
+                            <div class="card-body p-4">
+
+                                <!-- Titre -->
+                                <div class="text-center mb-4">
+                                    <h5 class="fw-semibold mb-1 text-dark">Welcome</h5>
+                                    <p class="text-muted small mb-0">Sign in to access your account</p>
+                                </div>
+
+                                <!-- Formulaire -->
+                                <form method="post">
+                                    {% if error %}
+                                        <div class="alert alert-danger py-2 text-center">
+                                            {{ error.messageKey|trans(error.messageData, 'security') }}
+                                        </div>
+                                    {% endif %}
+
+                                    {% if app.user %}
+                                        <div class="alert alert-info text-center small">
+                                            Logged in as <strong>{{ app.user.userIdentifier }}</strong>,
+                                            <a href="{{ path('app_logout') }}" class="text-decoration-none">Logout</a>
+                                        </div>
+                                    {% endif %}
+
+                                    <div class="mb-3">
+                                        <label for="username" class="form-label small fw-medium">Email</label>
+                                        <input type="text" name="_username" id="username" value="{{ last_username }}"
+                                               class="form-control form-control-lg shadow-none border-1" placeholder="Enter your email" required>
+                                        <div class="invalid-feedback">Please enter your email.</div>
+                                    </div>
+
+                                    <div class="mb-2">
+                                        <label for="password" class="form-label small fw-medium">Password</label>
+                                        <input type="password" name="_password" id="password"
+                                               class="form-control form-control-lg shadow-none border-1" placeholder="Enter your password" required>
+                                        <div class="invalid-feedback">Please enter your password.</div>
+                                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                                    </div>
+
+                                    <div class="text-end mb-3">
+                                        <a href="{{ path('app_forgot_password_request') }}" class="small text-decoration-none" style="color: #0a1931;">
+                                            Forgot your password?
+                                        </a>
+                                    </div>
+
+                                    <div class="d-grid mt-2">
+                                        <button class="btn btn-lg fw-semibold text-white" type="submit" style="background-color: #0a1931">
+                                            Login
+                                        </button>
+                                    </div>
+                                </form>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+{% endblock %}

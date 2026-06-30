@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="{{ app.request.locale }}">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+    {% block seoInfo %}
+        <title>{{ 'seo.home.title'|trans }}</title>
+
+        {# META SEO CLASSIQUE #}
+        <meta name="description" content="{{ 'seo.home.description'|trans }}">
+        <meta name="keywords" content="{{ 'seo.home.keywords'|trans }}">
+
+        {# IMAGE POUR LE PARTAGE #}
+        {% set shareImage = absolute_url(asset('assets/img/hondy_co_logo.jpg')) %}
+
+        {# URL CANONIQUE #}
+        <link rel="canonical" href="{{ app.request.uri }}">
+
+        {# OPEN GRAPH : Facebook / LinkedIn / WhatsApp #}
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="{{ 'seo.home.og_title'|trans }}">
+        <meta property="og:description" content="{{ 'seo.home.og_description'|trans }}">
+        <meta property="og:image" content="{{ shareImage }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:url" content="{{ app.request.uri }}">
+        <meta property="og:site_name" content="Hondyandco">
+
+        {# TWITTER CARD #}
+        <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:title" content="{{ 'seo.home.twitter_title'|trans }}">
+        <meta name="twitter:description" content="{{ 'seo.home.twitter_description'|trans }}">
+        <meta name="twitter:image" content="{{ shareImage }}">
+
+        {# JSON-LD : STRUCTURED DATA (Google) #}
+        <script type="application/ld+json">
+                    {
+                      "@context": "https://schema.org",
+                      "@type": "Service",
+                      "name": "Recruitment Services",
+                      "url": "{{ app.request.uri }}",
+                      "image": "{{ shareImage }}",
+                      "provider": {
+                        "@type": "Organization",
+                        "name": "Hondyandco",
+                        "url": "https://hondyandco.com"
+                      },
+                      "description": "Hondyandco | Hondy&co| Hondy & co provides professional recruitment services including full-cycle hiring, executive search, international sourcing, RPO support, and talent strategy.",
+                      "areaServed": ["Europe", "Africa"],
+                      "serviceType": [
+                        "Headhunting",
+                        "Full-Cycle Recruitment",
+                        "International Sourcing",
+                        "RPO / Embedded Recruiting",
+                        "Executive Search",
+                        "Talent Pool Creation"
+                      ]
+                   }
+        </script>
+    {% endblock %}
+
+  <!-- Favicons -->
+  <link href="{{ asset('assets/img/hondy_co_logo.png') }}" rel="icon">
+  <link href="{{ asset('assets/img/hondy_co_logo.png') }}" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="{{ asset('assets/vendors/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ asset('assets/vendors/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+  <link href="{{ asset('assets/vendors/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
+  <link href="{{ asset('assets/vendors/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="{{ asset('assets/css/main-css.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flag-icon-css@3.5.0/css/flag-icon.min.css">
+  {% block sectionStyle %}
+
+
+    {{ encore_entry_link_tags('wizard_css') }}
+  {% endblock%}
+
+</head>
+
+<body class="index-page">
+
+  {% block navigation %}
+  {% include 'front_office/navigation/nav.html.twig' %}
+  {% endblock %}
+
+  {% block main %}
+
+      {% block recentNew %}
+          <!-- Recent News Section -->
+          <section id="recent-news" class="recent-news section">
+
+              <!-- Section Title -->
+              <div class="container section-title">
+                  <h2>Recent News</h2>
+                  <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+              </div><!-- End Section Title -->
+
+              <div class="container">
+
+                  <div class="row gy-5">
+
+                      <div class="col-xl-3 col-md-6">
+                          <div class="post-box">
+                              <div class="post-img"><img src="{{ asset('assets/img/hondy_co_logo.jpg') }}" class="img-fluid" alt=""></div>
+                              <div class="meta">
+                                  <span class="post-date">Mon, October 14</span>
+                                  <span class="post-author"> / Michael Green</span>
+                              </div>
+                              <h3 class="post-title">The Future of Recruitment: AI and Human Collaboration</h3>
+                              <p>Artificial intelligence is reshaping how recruiters identify and engage top talent. But human insight remains essential for cultural fit and relationship building...</p>
+                              <a href="#" class="readmore stretched-link"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
+                          </div>
+                      </div>
+
+                      <div class="col-xl-3 col-md-6">
+                          <div class="post-box">
+                              <div class="post-img"><img src="{{ asset('assets/img/hondy_co_logo.jpg') }}" class="img-fluid" alt=""></div>
+                              <div class="meta">
+                                  <span class="post-date">Thu, September 26</span>
+                                  <span class="post-author"> / Sarah Johnson</span>
+                              </div>
+                              <h3 class="post-title">Building Strong Employer Brands in a Competitive Market</h3>
+                              <p>Companies that invest in employer branding attract better talent and reduce turnover. Discover how authenticity and storytelling drive long-term hiring success...</p>
+                              <a href="#" class="readmore stretched-link"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
+                          </div>
+                      </div>
+
+                      <div class="col-xl-3 col-md-6">
+                          <div class="post-box">
+                              <div class="post-img"><img src="{{ asset('assets/img/hondy_co_logo.jpg') }}" class="img-fluid" alt=""></div>
+                              <div class="meta">
+                                  <span class="post-date">Wed, August 7</span>
+                                  <span class="post-author"> / Daniel Smith</span>
+                              </div>
+                              <h3 class="post-title">How to Improve Candidate Experience During Hiring</h3>
+                              <p>From clear communication to timely feedback, small adjustments can make the recruitment process more transparent and engaging for every candidate...</p>
+                              <a href="#" class="readmore stretched-link"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
+                          </div>
+                      </div>
+
+                      <div class="col-xl-3 col-md-6">
+                          <div class="post-box">
+                              <div class="post-img"><img src="{{ asset('assets/img/hondy_co_logo.jpg') }}" class="img-fluid" alt=""></div>
+                              <div class="meta">
+                                  <span class="post-date">Sat, July 20</span>
+                                  <span class="post-author"> / Emily Brown</span>
+                              </div>
+                              <h3 class="post-title">Top Skills Recruiters Need in 2025</h3>
+                              <p>Beyond sourcing and interviewing, recruiters must master data analysis, employer branding, and digital communication to stay ahead in today’s job market...</p>
+                              <a href="#" class="readmore stretched-link"><span>Read More</span><i class="bi bi-arrow-right"></i></a>
+                          </div>
+                      </div>
+
+
+
+                  </div>
+
+              </div>
+
+          </section>
+          <!-- /Recent News Section -->
+
+      {% endblock %}
+
+  {% endblock %}
+
+  {% block footer %}
+    {% include 'front_office/section/footer.html.twig' %}
+
+  {% endblock %}
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  {% block java_script %}
+  <!-- Vendor JS Files -->
+  <script src="{{ asset('assets/vendors/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+
+  <script src="{{ asset('assets/vendors/swiper/swiper-bundle.min.js') }}"></script>
+  <script src="{{ asset('assets/vendors/purecounter/purecounter_vanilla.js') }}"></script>
+  <script src="{{ asset('assets/vendors/glightbox/js/glightbox.min.js') }}"></script>
+
+  <!-- Main JS File -->
+  <script src="{{ asset('assets/js/main.js') }}"></script>
+
+  {{ encore_entry_script_tags('app') }}
+  {% endblock %}
+
+
+</body>
+
+</html>

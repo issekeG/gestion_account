@@ -1,0 +1,127 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Password Reset Email Sent{% endblock %}
+
+{% block sectionStyle %}
+    {{ parent() }}
+    <style>
+        .reset-password-section {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            background-color: #f6f7fb;
+        }
+
+        .reset-password-card {
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 48px 40px;
+            text-align: center;
+        }
+
+        .reset-password-card .icon-wrapper {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: rgba(25, 135, 84, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .reset-password-card .icon-wrapper i {
+            font-size: 28px;
+            color: #198754;
+        }
+
+        .reset-password-card h1 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .reset-password-card p.subtitle {
+            color: #495057;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+
+        .reset-password-card p.expiry {
+            color: #6c757d;
+            font-size: 0.85rem;
+            margin-bottom: 28px;
+        }
+
+        .reset-password-card .help-box {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .reset-password-card .help-box a {
+            color: #0d6efd;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .reset-password-card .help-box a:hover {
+            text-decoration: underline;
+        }
+
+        .reset-password-card .back-link {
+            display: inline-block;
+            margin-top: 24px;
+            font-size: 0.9rem;
+            color: #6c757d;
+            text-decoration: none;
+        }
+
+        .reset-password-card .back-link:hover {
+            color: #0d6efd;
+        }
+    </style>
+{% endblock %}
+
+{% block main %}
+    <section class="reset-password-section">
+        <div class="reset-password-card">
+
+            <div class="icon-wrapper">
+                <i class="bi bi-envelope-check"></i>
+            </div>
+
+            <h1>Check your inbox</h1>
+
+            <p class="subtitle">
+                If an account matching your email exists, we just sent
+                a link that you can use to reset your password.
+            </p>
+
+            <p class="expiry">
+                <i class="bi bi-clock-history me-1"></i>
+                This link will expire in {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.
+            </p>
+
+            <div class="help-box">
+                <i class="bi bi-question-circle me-1"></i>
+                Didn't receive an email? Check your spam folder or
+                <a href="{{ path('app_forgot_password_request') }}">try again</a>.
+            </div>
+
+            <a href="{{ path('app_login') }}" class="back-link">
+                <i class="bi bi-arrow-left me-1"></i>Back to login
+            </a>
+
+        </div>
+    </section>
+{% endblock %}
